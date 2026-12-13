@@ -1,0 +1,46 @@
+name: Validate bundled SEO skills
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Verify marketplace entries and bundled commands
+        run: |
+          python -m compileall -q skills
+          python - <<'PY'
+          import json
+          import subprocess
+          import sys
+          from pathlib import Path
+
+          commands = {
+              "github-pages-seo-skill": "gh_pages_seo.py",
+              "gsc-indexing-fix-skill": "gsc_fix.py",
+              "json-ld-schema-skill": "schema_seo.py",
+              "llms-txt-geo-skill": "llms_geo.py",
+              "vibe-coding-seo-skill": "vibe_seo.py",
+          }
+          manifest = json.loads(Path(".claude-plugin/marketplace.json").read_text(encoding="utf-8"))
+          suite = next(p for p in manifest["plugins"] if p["name"] == "seo-geo-suite")
+          assert {Path(path) for path in suite["skills"]} == {Path("skills", n) for n in commands}
+          for name, command in commands.items():
+              root = Path("skills", name)
+              assert (root / "SKILL.md").read_text(encoding="utf-8").startswith("---"), name
+              subprocess.run([sys.executable, str(root / "scripts" / command), "--help"], check=True)
+          PY

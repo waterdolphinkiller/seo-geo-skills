@@ -17,6 +17,7 @@ import re
 import urllib.error
 import urllib.request
 from pathlib import Path
+from urllib.parse import unquote
 from typing import Any, Dict, List, Optional, Tuple
 
 from html_extract import (
@@ -258,6 +259,19 @@ def _validate_llms_txt(
     else:
         checks.append(_check("LLMS_TXT_BASE_URL", "agentic_docs", "POLISH", "WARN", 6, "Missing v2.1 `Base URL: https://.../` header for token-saving relative links."))
 
+    root = site_root.resolve()
+
+    def local_file_exists(relative: str) -> bool:
+        path = Path(relative)
+        if path.anchor:
+            return False
+        try:
+            target = (root / path).resolve()
+            target.relative_to(root)
+            return target.is_file()
+        except (OSError, ValueError, RuntimeError):
+            return False
+
     broken: List[str] = []
     checked_local = 0
     for _, href in link_matches:
@@ -273,15 +287,13 @@ def _validate_llms_txt(
             rel_candidate = href_clean.lstrip("/")
 
         checked_local += 1
-        if rel_candidate == "":
-            exists = (site_root / "index.html").is_file() or (site_root / "index.md").is_file()
-        else:
-            exists = (
-                (site_root / rel_candidate).is_file()
-                or (site_root / rel_candidate / "index.html").is_file()
-                or (site_root / (rel_candidate.rstrip("/") + ".html")).is_file()
-            )
-        if not exists:
+        # Decode after removing literal query/fragment delimiters, exactly once.
+        relative = unquote(rel_candidate).rstrip("/")
+        candidates = (
+            (relative, relative + "/index.html", relative + ".html")
+            if relative else ("index.html", "index.md")
+        )
+        if not any(local_file_exists(path) for path in candidates):
             broken.append(href)
 
     if broken:

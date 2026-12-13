@@ -17,7 +17,7 @@ import re
 from collections import OrderedDict
 from pathlib import Path
 from typing import Any, Dict, List, Optional
-from urllib.parse import urlparse
+from urllib.parse import quote, urlparse
 
 from html_extract import (
     PageRecord,
@@ -145,6 +145,7 @@ def build_llms_txt_v21(
                 target = _md_companion_rel_path(p)
             else:
                 target = p.url_path if p.url_path else "index.html"
+            target = quote(target, safe="/")
             link_title = p.title.replace("[", "(").replace("]", ")")
             desc = re.sub(r"\s+", " ", p.description).strip()
             if desc:
@@ -181,7 +182,8 @@ def build_llms_full_txt(
         chunks.append("")
 
     for p in indexable:
-        url = f"{norm_base}/{p.url_path}".rstrip("/") if norm_base else p.rel_path
+        path = quote(p.url_path if norm_base else p.rel_path, safe="/")
+        url = f"{norm_base}/{path}".rstrip("/") if norm_base else path
         body = p.markdown_body.strip()
         if len(body) > max_chars_per_page:
             body = body[:max_chars_per_page].rstrip() + "\n\n[Truncated for context efficiency]"
@@ -302,7 +304,7 @@ def inject_discoverability_links(
             tags_to_add.append(f'  <link rel="describedby" href="{llms_href}" type="text/markdown">')
         if include_md_alternate and not p.has_md_alternate:
             md_rel = _md_companion_rel_path(p)
-            md_href = f"{subpath}/{md_rel}".replace("//", "/")
+            md_href = f"{subpath}/{quote(md_rel, safe='/')}"
             tags_to_add.append(f'  <link rel="alternate" type="text/markdown" href="{md_href}">')
 
         if not tags_to_add:
