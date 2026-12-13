@@ -576,6 +576,28 @@ def _has_next_metadata_file(root: Path, stem: str) -> bool:
     return False
 
 
+def blocks_all_agents(text: str) -> bool:
+    """Detect a blanket wildcard policy, respecting grouped agents and exceptions."""
+    wildcard = has_rules = blocked = allowed = False
+    for line in text.lstrip("\ufeff").splitlines():
+        name, sep, value = line.partition("#")[0].partition(":")
+        if not sep:
+            continue
+        name, value = name.strip().lower(), value.strip()
+        if name == "user-agent":
+            if has_rules:
+                wildcard = has_rules = False
+            wildcard = wildcard or value == "*"
+        elif name in ("allow", "disallow"):
+            has_rules = True
+            if wildcard:
+                if name == "disallow" and value in ("/", "/*"):
+                    blocked = True
+                elif name == "allow" and value.startswith("/"):
+                    allowed = True
+    return blocked and not allowed
+
+
 def audit_project(
     root: Path,
     base_url_override: Optional[str] = None,
@@ -749,9 +771,9 @@ def audit_project(
     if not robots_path.exists():
         robots_path = root / "robots.txt"
     robots_txt = read_text_safe(robots_path) if robots_path.exists() else ""
-    blocks_all = bool(re.search(r"User-agent:\s*\*\s*\n\s*Disallow:\s*/\s*(?:\n|$)", robots_txt, re.IGNORECASE))
+    blocks_all = blocks_all_agents(robots_txt)
     has_sitemap_line = bool(re.search(r"^\s*Sitemap:\s*https?://", robots_txt, re.IGNORECASE | re.MULTILINE))
-    if has_next_robots:
+    if has_next_robots and not blocks_all:
         checks.append(make_check("ROBOTS_TXT", "PASS", "BLOCKER", "Next.js App Router robots route detected."))
     elif not robots_txt or blocks_all or not has_sitemap_line:
         checks.append(
@@ -761,7 +783,8 @@ def audit_project(
                 "BLOCKER",
                 "Missing public/robots.txt, blocking Disallow: /, or missing Sitemap directive.",
                 {"exists": robots_path.exists(), "blocks_all": blocks_all, "has_sitemap_line": has_sitemap_line},
-                "Run --fix to generate a clean public/robots.txt pointing to your sitemap.xml.",
+                "Review the wildcard crawl restriction manually before permitting access."
+                if blocks_all else "Run --fix to add the sitemap directive to robots.txt.",
             )
         )
     else:

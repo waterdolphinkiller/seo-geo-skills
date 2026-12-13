@@ -19,10 +19,11 @@ import sys
 import urllib.error
 import urllib.request
 import xml.etree.ElementTree as ET
+from html import escape
 from html.parser import HTMLParser
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Set, Tuple
-from urllib.parse import urljoin, urlparse
+from urllib.parse import quote, urljoin, urlparse
 
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -43,7 +44,8 @@ class _NoRedirectHandler(urllib.request.HTTPRedirectHandler):
 class _CanonicalHtmlParser(HTMLParser):
     """Extract rel=canonical, rel=alternate hreflang, og:url, and robots meta (ignoring textarea/template/code)."""
 
-    RAW_CONTAINERS = {"textarea", "script", "style", "template", "noscript", "code", "pre"}
+    HEAD_TAGS = {"html", "head", "base", "link", "meta", "title", "style", "noscript", "script", "template"}
+    RAW_CONTAINERS = {"title", "textarea", "script", "style", "template", "noscript", "code", "pre"}
 
     def __init__(self) -> None:
         super().__init__(convert_charrefs=True)
@@ -52,19 +54,30 @@ class _CanonicalHtmlParser(HTMLParser):
         self.robots_directives: List[str] = []
         self.hreflangs: List[Tuple[str, str]] = []
         self._skip_depth = 0
+        self._in_head = False
+        self._in_body = False
+        self.head_end: Optional[Tuple[int, int]] = None
+        self.canonical_spans: List[Tuple[int, int, int]] = []
 
     def handle_starttag(self, tag: str, attrs: List[Tuple[str, Optional[str]]]) -> None:
         t = tag.lower()
+        if not self._skip_depth:
+            # An HTML document can omit <head> before its metadata.
+            if t in ("html", "head") and not self._in_body and self.head_end is None:
+                self._in_head = True
+            elif t not in self.HEAD_TAGS:
+                self._in_body = True
+                self._in_head = False
         if t in self.RAW_CONTAINERS:
             self._skip_depth += 1
-            return
-        if self._skip_depth > 0:
+        if self._skip_depth:
             return
         amap = {k.lower(): (v or "").strip() for k, v in attrs}
         if t == "link":
             rels = [r.strip().lower() for r in amap.get("rel", "").split()]
             href = amap.get("href", "")
-            if "canonical" in rels:
+            if self._in_head and "canonical" in rels:
+                self.canonical_spans.append((*self.getpos(), len(self.get_starttag_text())))
                 self.canonicals.append(href)
             if "alternate" in rels and amap.get("hreflang"):
                 self.hreflangs.append((amap["hreflang"].lower(), href))
@@ -80,9 +93,17 @@ class _CanonicalHtmlParser(HTMLParser):
                     if tok:
                         self.robots_directives.append(tok)
 
+    def handle_data(self, data: str) -> None:
+        if not self._skip_depth and data.strip():
+            self._in_body = True
+            self._in_head = False
+
     def handle_endtag(self, tag: str) -> None:
         if tag.lower() in self.RAW_CONTAINERS and self._skip_depth > 0:
             self._skip_depth -= 1
+        elif not self._skip_depth and tag == "head" and self._in_head:
+            self.head_end = self.getpos()
+            self._in_head = False
 
 
 def expected_canonical_for_file(
@@ -91,7 +112,7 @@ def expected_canonical_for_file(
     trailing_slash: str = "directory",
 ) -> str:
     base = base_url.rstrip("/")
-    rel = rel_posix_path.lstrip("/")
+    rel = quote(rel_posix_path.lstrip("/"), safe="/")
     if rel in ("", "index.html", "index.htm"):
         return base + "/"
     if rel.endswith("/index.html"):
@@ -309,18 +330,29 @@ def check_html_canonical(
 
 def fix_html_canonical(html: str, target_canonical: str) -> str:
     """Replace existing/duplicate canonical tags or inject a single canonical into <head>."""
-    cleaned = re.sub(
-        r'[ \t]*<link\b[^>]*\brel\s*=\s*["\']canonical["\'][^>]*>\s*\n?',
-        "",
-        html,
-        flags=re.IGNORECASE,
-    )
-    tag = f'  <link rel="canonical" href="{target_canonical}" />\n'
-    head_close = re.search(r"</head>", cleaned, flags=re.IGNORECASE)
-    if head_close:
-        idx = head_close.start()
-        return cleaned[:idx] + tag + cleaned[idx:]
-    return tag + cleaned
+    parser = _CanonicalHtmlParser()
+    parser.feed(html)
+    parser.close()
+    # HTMLParser reports one-based lines and zero-based character offsets.
+    starts = [0] + [match.end() for match in re.finditer("\n", html)]
+    tag = f'<link rel="canonical" href="{escape(target_canonical, quote=True)}" />'
+    if not parser.canonical_spans:
+        if parser.head_end is None:
+            return html
+        line, column = parser.head_end
+        index = starts[line - 1] + column
+        return html[:index] + tag + html[index:]
+
+    parts = []
+    cursor = 0
+    for line, column, length in parser.canonical_spans:
+        start = starts[line - 1] + column
+        parts.append(html[cursor:start])
+        if cursor == 0:
+            parts.append(tag)
+        cursor = start + length
+    parts.append(html[cursor:])
+    return "".join(parts)
 
 
 def trace_redirect_chain(url: str, max_hops: int = 8, timeout: int = 10) -> Dict[str, Any]:

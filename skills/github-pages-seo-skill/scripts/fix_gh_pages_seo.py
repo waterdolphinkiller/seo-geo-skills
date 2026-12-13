@@ -73,7 +73,7 @@ def generate_sitemap(root: Path, base_url: str, dry_run: bool) -> Dict[str, obje
         page = parse_html_page(root, fpath)
         if is_special_non_indexable(page.rel_path) or page.is_meta_refresh_redirect or has_noindex(page):
             continue
-        loc = base_url + page.url_path
+        loc = base_url.rstrip("/") + page.url_path
         mtime = datetime.datetime.fromtimestamp(fpath.stat().st_mtime, tz=datetime.timezone.utc)
         lastmod = mtime.strftime("%Y-%m-%d")
         url_entries.append((loc, lastmod))
@@ -104,13 +104,16 @@ def generate_sitemap(root: Path, base_url: str, dry_run: bool) -> Dict[str, obje
 
 def fix_robots_txt(root: Path, base_url: str, dry_run: bool) -> Dict[str, object]:
     robots_path = root / "robots.txt"
-    sitemap_line = f"Sitemap: {base_url}/sitemap.xml"
+    target = f"{base_url.rstrip('/')}/sitemap.xml"
+    sitemap_line = f"Sitemap: {target}"
 
     if robots_path.is_file():
-        original = robots_path.read_text(encoding="utf-8", errors="replace")
+        original = robots_path.read_text(encoding="utf-8")
         updated = original
-        if re.search(r"(?im)^\s*Sitemap:\s*\S+", updated):
-            updated = re.sub(r"(?im)^\s*Sitemap:\s*\S+", sitemap_line, updated)
+        for line in original.lstrip("\ufeff").splitlines():
+            key, _, value = line.partition("#")[0].partition(":")
+            if key.strip().lower() == "sitemap" and value.strip() == target:
+                break
         else:
             if updated and not updated.endswith("\n"):
                 updated += "\n"

@@ -443,6 +443,7 @@ def apply_fixes(
         }
 
     # Direct static HTML patching (github-pages-static or explicit --patch-build-output)
+    skipped_canonicals: List[str] = []
     for hf in collect_html_files(root):
         rel_posix = hf.relative_to(root).as_posix()
         is_home = rel_posix in ("index.html", "index.htm")
@@ -455,8 +456,12 @@ def apply_fixes(
             i["code"] in ("CANONICAL_MISSING", "CANONICAL_EMPTY", "CANONICAL_DUPLICATE", "CANONICAL_RELATIVE", "CANONICAL_NOT_HTTPS", "CANONICAL_MISMATCH", "CANONICAL_INDEX_HTML_SUFFIX", "CANONICAL_PAGINATION_COLLAPSE")
             for i in c_res["issues"]
         ):
-            updated = fix_html_canonical(updated, exp_url)
-            actions.append({"file": rel_posix, "action": "fix_canonical", "detail": f"Set canonical to '{exp_url}'"})
+            patched = fix_html_canonical(updated, exp_url)
+            if patched == updated:
+                skipped_canonicals.append(rel_posix)
+            else:
+                updated = patched
+                actions.append({"file": rel_posix, "action": "fix_canonical", "detail": f"Set canonical to '{exp_url}'"})
 
         updated, jsonld_action = repair_or_inject_jsonld(updated, page_url=exp_url, base_url=resolved_base, is_home=is_home)
         if jsonld_action:
@@ -483,6 +488,7 @@ def apply_fixes(
         "ok": True,
         "dry_run": dry_run,
         "ssg_source_guard": False,
+        "skipped_canonicals": skipped_canonicals,
         "base_url": resolved_base,
         "actions_count": len(actions),
         "actions": actions,
@@ -739,6 +745,8 @@ def main() -> None:
             print(f"[{mode}] {fix_out['actions_count']} change(s) for {fix_out['base_url']}:")
             if fix_out.get("ssg_source_guard"):
                 print(f"  NOTE: {fix_out['message']}")
+            for path in fix_out.get("skipped_canonicals", []):
+                print(f"  NOTE: Skipped canonical for {path} (no safe insertion point in <head>).")
             for a in fix_out["actions"]:
                 print(f"  - [{a['action']}] {a['file']}: {a['detail']}")
         return
