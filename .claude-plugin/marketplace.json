@@ -1,0 +1,71 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "waterdolphinkiller-seo-geo",
+  "description": "Local-first, zero-dependency SEO & AI GEO Agent Skills suite covering Vibe-Coded SPAs, GitHub Pages, JSON-LD @graph, llms.txt v2.1, and Google Search Console forensics.",
+  "owner": {
+    "name": "waterdolphinkiller",
+    "url": "https://github.com/waterdolphinkiller"
+  },
+  "plugins": [
+    {
+      "name": "seo-geo-suite",
+      "description": "Install all 5 local-first SEO & AI GEO skills at once (Vibe Coding, GitHub Pages, JSON-LD/Canonical, llms.txt v2.1, and GSC Indexing Fix).",
+      "category": "development",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/vibe-coding-seo-skill",
+        "./skills/github-pages-seo-skill",
+        "./skills/json-ld-schema-skill",
+        "./skills/llms-txt-geo-skill",
+        "./skills/gsc-indexing-fix-skill"
+      ],
+      "homepage": "https://github.com/waterdolphinkiller/seo-geo-skills"
+    },
+    {
+      "name": "vibe-coding-seo-skill",
+      "description": "Audit and auto-fix 18 SEO & AI search traps in Lovable, Bolt.new, v0, Replit, Cursor, and Vite SPAs.",
+      "category": "development",
+      "source": "./skills/vibe-coding-seo-skill",
+      "strict": false,
+      "skills": ["./"],
+      "homepage": "https://waterdolphinkiller.github.io/vibe-coding-seo-skill/"
+    },
+    {
+      "name": "github-pages-seo-skill",
+      "description": "Zero-argument 20-point GitHub Pages SEO audit and auto-fix for sitemap.xml, robots.txt, .nojekyll, CNAME, and /repo/ subpaths.",
+      "category": "development",
+      "source": "./skills/github-pages-seo-skill",
+      "strict": false,
+      "skills": ["./"],
+      "homepage": "https://waterdolphinkiller.github.io/github-pages-seo-skill/"
+    },
+    {
+      "name": "json-ld-schema-skill",
+      "description": "CanonLD: zero-dependency closed @graph JSON-LD generator, canonical integrity checker, and 2026 AI crawler robots.txt engine.",
+      "category": "development",
+      "source": "./skills/json-ld-schema-skill",
+      "strict": false,
+      "skills": ["./"],
+      "homepage": "https://waterdolphinkiller.github.io/json-ld-schema-skill/"
+    },
+    {
+      "name": "llms-txt-geo-skill",
+      "description": "Zero-API-key llms.txt v2.1 generator, .md companions, and 17-check dual-dimension AI crawler GEO auditor.",
+      "category": "development",
+      "source": "./skills/llms-txt-geo-skill",
+      "strict": false,
+      "skills": ["./"],
+      "homepage": "https://waterdolphinkiller.github.io/llms-txt-geo-skill/"
+    },
+    {
+      "name": "gsc-indexing-fix-skill",
+      "description": "Zero-OAuth Google Search Console forensics for Sitemap couldn't fetch, Table.csv triage, Byte-0 BOM, and CI gates.",
+      "category": "development",
+      "source": "./skills/gsc-indexing-fix-skill",
+      "strict": false,
+      "skills": ["./"],
+      "homepage": "https://waterdolphinkiller.github.io/gsc-indexing-fix-skill/"
+    }
+  ]
+}

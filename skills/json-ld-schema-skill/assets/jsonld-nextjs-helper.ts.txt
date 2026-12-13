@@ -1,0 +1,24 @@
+// Drop-in Next.js App Router helper: lib/jsonld.tsx
+// Pair with `metadataBase: new URL('https://yourdomain.com')` in app/layout.tsx
+
+import React from "react";
+
+export function buildCanonicalMetadata(pathname: string, baseUrl: string) {
+  const cleanBase = baseUrl.replace(/\/+$/, "");
+  const cleanPath = pathname.startsWith("/") ? pathname : `/${pathname}`;
+  const canonical = `${cleanBase}${cleanPath}`;
+  return {
+    alternates: { canonical },
+    openGraph: { url: canonical },
+  };
+}
+
+export function JsonLdScript({ data }: { data: Record<string, unknown> }) {
+  const safeJson = JSON.stringify(data).replace(/<\//g, "<\\/");
+  return (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: safeJson }}
+    />
+  );
+}

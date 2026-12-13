@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="310" viewBox="0 0 840 310" role="img" aria-label="CanonLD v4.1 2026 AI Readiness PR Scorecard — 100/100 PASS">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0E1016"/>
+      <stop offset="100%" stop-color="#171A24"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#DFB973"/>
+      <stop offset="100%" stop-color="#F2D79A"/>
+    </linearGradient>
+  </defs>
+  <rect width="840" height="310" rx="14" fill="url(#bg)" stroke="#DFB973" stroke-opacity="0.38" stroke-width="1.2"/>
+  <line x1="28" y1="62" x2="812" y2="62" stroke="#DFB973" stroke-opacity="0.22" stroke-width="1"/>
+  <line x1="28" y1="248" x2="812" y2="248" stroke="#DFB973" stroke-opacity="0.18" stroke-width="1"/>
+
+  <!-- Header -->
+  <circle cx="44" cy="36" r="6" fill="#10B981"/>
+  <text x="62" y="41" fill="#FAF7F0" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" font-weight="700" letter-spacing="1.4">CANONLD v4.1 // 2026 AI READINESS PR SCORECARD</text>
+  <rect x="658" y="21" width="154" height="28" rx="14" fill="#10B981" fill-opacity="0.14" stroke="#10B981" stroke-opacity="0.55"/>
+  <text x="735" y="39" text-anchor="middle" fill="#6EE7B7" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700">GATE PASS · 100/100</text>
+
+  <!-- 4 Metric Pillars -->
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace">
+    <rect x="28" y="82" width="182" height="72" rx="10" fill="#FFFFFF" fill-opacity="0.03" stroke="#FFFFFF" stroke-opacity="0.08"/>
+    <text x="44" y="104" fill="#DFB973" font-size="10.5" letter-spacing="1">INDEXING GATE</text>
+    <text x="44" y="136" fill="#FAF7F0" font-size="24" font-weight="700">19 / 19</text>
+    <text x="148" y="136" fill="#6EE7B7" font-size="11">0 BLOCKER</text>
+
+    <rect x="228" y="82" width="182" height="72" rx="10" fill="#FFFFFF" fill-opacity="0.03" stroke="#FFFFFF" stroke-opacity="0.08"/>
+    <text x="244" y="104" fill="#DFB973" font-size="10.5" letter-spacing="1">@GRAPH CLOSURE</text>
+    <text x="244" y="136" fill="#FAF7F0" font-size="24" font-weight="700">CLOSED</text>
+    <text x="348" y="136" fill="#6EE7B7" font-size="11">5 NODES</text>
+
+    <rect x="428" y="82" width="182" height="72" rx="10" fill="#FFFFFF" fill-opacity="0.03" stroke="#FFFFFF" stroke-opacity="0.08"/>
+    <text x="444" y="104" fill="#DFB973" font-size="10.5" letter-spacing="1">LINK EQUITY LEAK</text>
+    <text x="444" y="136" fill="#FAF7F0" font-size="24" font-weight="700">0.0%</text>
+    <text x="518" y="136" fill="#6EE7B7" font-size="11">ALIGNED</text>
+
+    <rect x="628" y="82" width="184" height="72" rx="10" fill="#FFFFFF" fill-opacity="0.03" stroke="#FFFFFF" stroke-opacity="0.08"/>
+    <text x="644" y="104" fill="#DFB973" font-size="10.5" letter-spacing="1">AI SEARCH BOTS</text>
+    <text x="644" y="136" fill="#FAF7F0" font-size="22" font-weight="700">ALLOWED</text>
+    <text x="756" y="136" fill="#DFB973" font-size="11">GEO OK</text>
+  </g>
+
+  <!-- Telemetry Checklist -->
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">
+    <text x="32" y="186" fill="#6EE7B7">[PASS]</text>
+    <text x="88" y="186" fill="#E5E7EB">JSON-LD @graph closed (Organization → WebSite → WebPage → SoftwareApplication → FAQPage)</text>
+    <text x="32" y="210" fill="#6EE7B7">[PASS]</text>
+    <text x="88" y="210" fill="#E5E7EB">4-File Alignment: rel=canonical == og:url == sitemap.xml == robots.txt + llms.txt</text>
+    <text x="32" y="234" fill="#DFB973">[2026]</text>
+    <text x="88" y="234" fill="#CBD5E1">OAI-SearchBot · Claude-SearchBot · PerplexityBot: ALLOW | GPTBot · ClaudeBot: GATED</text>
+  </g>
+
+  <!-- Footer -->
+  <text x="32" y="280" fill="#9CA3AF" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5">TARGET: https://waterdolphinkiller.github.io/json-ld-schema-skill/  ·  Python 3.8+ stdlib (0 deps)  ·  TESTS: PASS</text>
+  <text x="810" y="280" text-anchor="end" fill="url(#gold)" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700">VERIFIED 2026-12-10</text>
+</svg>

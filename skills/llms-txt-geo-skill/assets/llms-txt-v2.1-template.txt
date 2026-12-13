@@ -1,0 +1,24 @@
+# Project Name
+
+> One to two factual sentences defining what this site or tool does and who it serves.
+
+Base URL: https://example.com/
+
+### Key Facts
+
+- Built for: Developers and teams looking for X.
+- Primary format: Clean static HTML and Markdown documentation.
+
+## Core Pages
+
+Essential entry points for understanding the project.
+
+- [Home](index.html): Overview of capabilities, pricing, and quick start.
+- [Getting Started](docs/quickstart.html): Five-minute setup and first command.
+
+## Reference
+
+Detailed technical and API specifications.
+
+- [CLI Reference](docs/cli.html): Complete list of flags, exit codes, and examples.
+- [External GitHub Repo](https://github.com/org/repo): Source code, issues, and releases.

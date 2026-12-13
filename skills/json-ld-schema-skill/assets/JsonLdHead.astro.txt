@@ -1,0 +1,22 @@
+---
+// Drop-in Astro component: src/components/JsonLdHead.astro
+// Requires `site: 'https://yourdomain.com'` in astro.config.mjs
+export interface Props {
+  title: string;
+  description: string;
+  schema?: Record<string, unknown> | Record<string, unknown>[];
+  ogImage?: string;
+}
+
+const { title, description, schema, ogImage } = Astro.props;
+const canonicalURL = new URL(Astro.url.pathname, Astro.site).toString();
+const safeJsonLd = schema
+  ? JSON.stringify({ "@context": "https://schema.org", ...(Array.isArray(schema) ? { "@graph": schema } : schema) }).replace(/<\//g, "<\\/")
+  : null;
+---
+
+<link rel="canonical" href={canonicalURL} />
+<meta property="og:url" content={canonicalURL} />
+<meta name="description" content={description} />
+{ogImage && <meta property="og:image" content={new URL(ogImage, Astro.site).toString()} />}
+{safeJsonLd && <script type="application/ld+json" set:html={safeJsonLd} />}

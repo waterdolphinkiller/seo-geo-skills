@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="360" viewBox="0 0 840 360" role="img" aria-label="GSC Indexing Fix CLI before and after terminal output">
+  <rect width="840" height="360" rx="12" fill="#14161A"/>
+  <rect x="0" y="0" width="840" height="36" rx="12" fill="#1E2128"/>
+  <circle cx="22" cy="18" r="6" fill="#FF5F56"/>
+  <circle cx="42" cy="18" r="6" fill="#FFBD2E"/>
+  <circle cx="62" cy="18" r="6" fill="#27C93F"/>
+  <text x="420" y="23" fill="#9AA4B2" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" text-anchor="middle">gsc-indexing-fix-skill - python scripts/gsc_fix.py --fix</text>
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13">
+    <text x="24" y="68" fill="#7DD3FC">$ python scripts/gsc_fix.py --root ./docs --gsc-csv ./Table.csv</text>
+    <text x="24" y="96" fill="#F87171">[FAIL] SITEMAP_DOCTOR       : REAL_FETCH_BLOCKER (UTF8_BOM, ROBOTS_BLOCKS_SITEMAP)</text>
+    <text x="24" y="118" fill="#F87171">[FAIL] CANONICAL_CONSISTENCY: 3 missing canonical, 1 http/https host mismatch</text>
+    <text x="24" y="140" fill="#F87171">[FAIL] SITEMAP_POLLUTION    : 2 noindex/404 URLs listed inside sitemap.xml</text>
+    <text x="24" y="162" fill="#FBBF24">[WARN] ORPHAN_PAGES         : 2 pages with 0 internal inlinks (Discovered - not indexed)</text>
+    <text x="24" y="186" fill="#CBD5E1">GSC CSV TRIAGE (14 URLs) -&gt; Fix Immediately: 6 | Improve/Merge: 5 | Ignore: 3</text>
+    <text x="24" y="224" fill="#7DD3FC">$ python scripts/gsc_fix.py --root ./docs --fix --generate-html-sitemap</text>
+    <text x="24" y="252" fill="#4ADE80">[APPLIED] Rewrote clean UTF-8 (no BOM) sitemap.xml (11 canonical indexable URLs)</text>
+    <text x="24" y="274" fill="#4ADE80">[APPLIED] Repaired robots.txt (removed Disallow: /sitemap.xml, added Sitemap:)</text>
+    <text x="24" y="296" fill="#4ADE80">[APPLIED] Aligned 4 canonical tags &amp; generated sitemap-links.html orphan hub</text>
+    <text x="24" y="324" fill="#34D399" font-weight="bold">POST-FIX AUDIT: 0 BLOCKER(S) | Sitemap Doctor: LIKELY_GSC_DEFERRED (Clean 200 XML)</text>
+  </g>
+</svg>

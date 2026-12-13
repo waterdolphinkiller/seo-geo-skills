@@ -1,0 +1,70 @@
+name: Sync Skills & Validate Marketplace
+
+on:
+  schedule:
+    - cron: "0 4 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync-and-validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Sync skill payloads from upstream spoke repos
+        run: |
+          REPOS=(
+            vibe-coding-seo-skill
+            github-pages-seo-skill
+            json-ld-schema-skill
+            llms-txt-geo-skill
+            gsc-indexing-fix-skill
+          )
+          TMP=$(mktemp -d)
+          for repo in "${REPOS[@]}"; do
+            if git clone --depth 1 "https://github.com/waterdolphinkiller/${repo}.git" "${TMP}/${repo}"; then
+              rm -rf "skills/${repo}"
+              mkdir -p "skills/${repo}"
+              cp "${TMP}/${repo}/SKILL.md" "skills/${repo}/SKILL.md"
+              for dir in scripts references assets; do
+                if [ -d "${TMP}/${repo}/${dir}" ]; then
+                  cp -r "${TMP}/${repo}/${dir}" "skills/${repo}/${dir}"
+                fi
+              done
+              rm -rf "skills/${repo}/scripts/__pycache__"
+              find "skills/${repo}/scripts" -name "test_*.py" -delete 2>/dev/null || true
+            else
+              echo "Skipping ${repo} (not yet published or unreachable)"
+            fi
+          done
+          rm -rf "${TMP}"
+
+      - name: Validate marketplace.json and SKILL.md frontmatter
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+
+          m = json.loads(Path(".claude-plugin/marketplace.json").read_text(encoding="utf-8"))
+          assert m.get("plugins"), "No plugins in marketplace.json"
+          for skill_dir in sorted(Path("skills").iterdir()):
+              if skill_dir.is_dir():
+                  md = skill_dir / "SKILL.md"
+                  assert md.is_file(), f"Missing SKILL.md in {skill_dir}"
+                  txt = md.read_text(encoding="utf-8")
+                  assert txt.startswith("---") and "name:" in txt and "description:" in txt, f"Invalid frontmatter in {md}"
+          print("Marketplace and all synced SKILL.md files verified!")
+          PY
+
+      - name: Commit updated skills if changed
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add skills/
+            git commit -m "chore: sync upstream SEO & GEO skills"
+            git push
+          fi

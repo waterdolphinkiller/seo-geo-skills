@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="106" height="22" role="img" aria-label="python: 3.8+">
+  <rect width="106" height="22" rx="4" fill="#23252A"/>
+  <rect x="58" width="48" height="22" rx="4" fill="#2C5282"/>
+  <rect x="58" width="4" height="22" fill="#2C5282"/>
+  <g fill="#FFFFFF" text-anchor="middle" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="11" font-weight="600">
+    <text x="29.0" y="15">python</text>
+    <text x="82.0" y="15">3.8+</text>
+  </g>
+</svg>

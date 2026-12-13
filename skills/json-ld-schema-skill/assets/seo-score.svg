@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="211" height="24" role="img" aria-label="Schema &amp; Canonical: 100/100">
+  <title>Schema &amp; Canonical: 100/100</title>
+  <rect width="211" height="24" rx="4" fill="#18181b"/>
+  <rect x="144" width="67" height="24" rx="4" fill="#10b981"/>
+  <rect x="144" width="6" height="24" fill="#10b981"/>
+  <g fill="#f4f4f5" text-anchor="middle" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="11" font-weight="600">
+    <text x="72.0" y="16">Schema &amp; Canonical</text>
+    <text x="177.5" y="16" fill="#09090b">100/100</text>
+  </g>
+</svg>

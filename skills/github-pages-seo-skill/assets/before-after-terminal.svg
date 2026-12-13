@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 360" width="860" height="360" role="img" aria-label="GitHub Pages SEO Skill Before and After Terminal Output">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0d1117"/>
+      <stop offset="100%" stop-color="#111822"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="860" height="360" rx="12" fill="url(#bg)" stroke="#243041" stroke-width="1.5"/>
+
+  <!-- Title bar -->
+  <path d="M12 1 H848 A11 11 0 0 1 859 12 V38 H1 V12 A11 11 0 0 1 12 1 Z" fill="#161e29"/>
+  <line x1="1" y1="38" x2="859" y2="38" stroke="#243041" stroke-width="1"/>
+  <circle cx="22" cy="19.5" r="5.5" fill="#f87171"/>
+  <circle cx="40" cy="19.5" r="5.5" fill="#fbbf24"/>
+  <circle cx="58" cy="19.5" r="5.5" fill="#34d399"/>
+  <text x="430" y="24" text-anchor="middle" fill="#8b9bb0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5">github-pages-seo-skill v0.3 — zero-argument audit &amp; auto-fix</text>
+
+  <!-- Command 1 -->
+  <text x="26" y="70" fill="#34d399" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13.5" font-weight="700">$</text>
+  <text x="44" y="70" fill="#e6edf3" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13.5">python scripts/gh_pages_seo.py</text>
+
+  <!-- Before Banner -->
+  <rect x="26" y="84" width="808" height="34" rx="6" fill="#2a1418" stroke="#7f1d1d" stroke-width="1"/>
+  <text x="40" y="106" fill="#fca5a5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13.5" font-weight="700">BEFORE : 62/100 (Grade D)  |  14 PASS · 1 POLISH · 5 BLOCKERS</text>
+
+  <!-- Blockers list -->
+  <text x="36" y="140" fill="#f87171" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" font-weight="700">[FAIL]</text>
+  <text x="92" y="140" fill="#c9d4e0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5">ROBOTS_TXT · NOJEKYLL_CHECK (_assets/ 404 trap)</text>
+
+  <text x="36" y="162" fill="#f87171" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" font-weight="700">[FAIL]</text>
+  <text x="92" y="162" fill="#c9d4e0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5">CANONICAL_TAGS (leaked *.github.io canonical) · SITEMAP_EXISTS_VALID · SITEMAP_COVERAGE</text>
+
+  <text x="36" y="184" fill="#fbbf24" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" font-weight="700">[WARN]</text>
+  <text x="92" y="184" fill="#8b9bb0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5">GSC_VERIFICATION (no HTML tag or file detected)</text>
+
+  <!-- Divider -->
+  <line x1="26" y1="204" x2="834" y2="204" stroke="#1e2937" stroke-width="1" stroke-dasharray="4 4"/>
+
+  <!-- Command 2 -->
+  <text x="26" y="232" fill="#34d399" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13.5" font-weight="700">$</text>
+  <text x="44" y="232" fill="#e6edf3" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13.5">python scripts/gh_pages_seo.py --fix --gsc-token &lt;YOUR_TOKEN&gt;</text>
+
+  <!-- After Banner -->
+  <rect x="26" y="248" width="808" height="38" rx="6" fill="#0d261f" stroke="#059669" stroke-width="1"/>
+  <text x="40" y="272" fill="#6ee7b7" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" font-weight="700">AFTER  : 100/100 (Grade A)  |  20 PASS · 0 POLISH · 0 BLOCKERS   (+38 pts)</text>
+
+  <!-- Action summary -->
+  <text x="36" y="310" fill="#34d399" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5">✓ Generated sitemap.xml &amp; robots.txt   ✓ Created .nojekyll   ✓ Rewrote leaked canonicals</text>
+  <text x="36" y="332" fill="#8b9bb0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">Reproduce locally in 1s:  python scripts/run_demo.py   |   Zero external dependencies</text>
+</svg>
